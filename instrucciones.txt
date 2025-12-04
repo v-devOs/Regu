@@ -1,0 +1,85 @@
+Obje3vo
+Desarrollar una aplicación web completa que consuma información desde una API pública (SWAPI), procese y
+almacene dicha información en una instancia de Supabase, y exponga una API interna propia que entregue los
+mismos datos, pero desde la base en Supabase.
+La aplicación debe incluir autenEcación, control de permisos, cliente frontend y protección mediante tokens
+de acceso.
+
+Instrucciones generales
+• Definir el framework de Backend que se va a uElizar en el examen
+• Revisar la documentación del API hLps://swapi.dev/
+• Diseñar un modelo de base de datos en Supabase acorde a las enEdades principales del API
+externo.
+• Crear colecciones y pruebas en Postman, Insomnia o herramienta similar
+• Crear un repositorio y crear commits específicos para cada etapa del desarrollo
+Configuración
+Instalar el framework de backend elegido junto con dependencias necesarias.
+Crear una base de datos en Supabase (local con Docker o en la nube).
+Configurar conexión entre la aplicación y Supabase.
+Realizar pruebas de conexión:
+• hacia la API externa (SWAPI),
+• hacia la base de datos en Supabase.
+
+Etapa 1:
+Crear la aplicación web con la estructura básica para su implementación, según la tecnología que decidieron
+• Inicio de sesión
+• Acceso a usuarios administraEvos
+• Acceso a usuarios con permisos limitados
+• Consulta de datos básicos de usuario
+o UlEmo acceso
+o Datos de contacto
+o Cambio de contraseña
+o Pantalla de inicio
+
+Etapa 2:
+Crear un cliente desde la aplicación web que consulte la información de la API y realice la inserción de los
+datos en la base de datos configurada
+• Pantalla de consulta del API: crear una interfaz para cada una de las siguientes opciones, mostrando
+la información perEnente
+Content-Type: application/json
+{
+"films": "https://swapi.dev/api/films/",
+"people": "https://swapi.dev/api/people/",
+"planets": "https://swapi.dev/api/planets/",
+"species": "https://swapi.dev/api/species/",
+"starships": "https://swapi.dev/api/starships/",
+"vehicles": "https://swapi.dev/api/vehicles/"
+}
+• Interfaz de descarga y carga de información de API a la BD: crear una opción que consulte la
+información del API y la inserte en la BD
+• Crear una API en la tecnología seleccionada que permita consultar la misma información, pero
+desde la BD, usar la misma estructura del API externo.
+Content-Type: application/json
+{
+"films": "https://localhost/examen/api/v1/films/",
+"people": "https://localhost/examen/api/v1/people/",
+"planets": "https://localhost/examen/api/v1/planets/",
+"species": "https://localhost/examen/api/v1/species/",
+"starships": "https://localhost/examen/api/v1/starships/",
+"vehicles": "https://localhost/examen/api/v1/vehicles/"
+}
+
+Etapa 3:
+Protección del API de la sección anterior uElizando tokens de seguridad para tal efecto.
+• Agregar al API la acción de autenEcación, la cual debe pedir las credenciales del usuario y regresar
+un tocken de acceso para futuras peEciones
+• No se puede consultar ninguna acción del API sin el uso del token generado
+• El token debe tener un límite de peEciones y un Eempo de expedición, al agotar cualquiera de las 2
+opciones se debe caducar
+
+Etapa 4:
+Crear un cliente web en alguna tecnología moderna (React, Vue, Angular, Svelte, Next.js, etc.).
+• Inicio de sesión
+o Enviar credenciales al API local.
+o Guardar el token recibido (localStorage o sessionStorage).
+• Pantalla de Bienvenida
+o Mostrar datos del usuario logueado.
+o Último acceso.
+o Rol.
+• Interfaces para consultar API Local
+o Crear interfaces equivalentes a las del SWAPI externo, pero usando:
+o https://localhost/examen/api/v1/*
+o Listados.
+o Detalles de cada entidad.
+o Manejo de paginación.
+o Mensajes de error si el token expiró o alcanzó el límite.
